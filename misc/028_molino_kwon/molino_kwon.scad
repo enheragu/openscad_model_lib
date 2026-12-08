@@ -101,6 +101,6 @@ else if (export == "C")
 }
 else if (export == "A")
 {   
-    stamp()
+    stamp();
     coockie_cutter();
 }
