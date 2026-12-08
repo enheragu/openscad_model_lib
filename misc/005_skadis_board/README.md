@@ -42,7 +42,7 @@ To fix each of the pieces to the board theres a simple hook designed that has mo
 
 | Simple Hook | Array of Hooks(2,2) |
 |---|---|
-| <img src="./media/skadis_hook.PNG" alt="View openscad" height=185;/> | <img src="./media/skadis_hook_array.PNG" alt="View openscad" height=185;/> |
+| <img src="./media/skadis_hook.PNG" alt="View openscad" width="204"/> | <img src="./media/skadis_hook_array.PNG" alt="View openscad" width="130"/> |
 
 ### 3. Screen
 
@@ -51,7 +51,7 @@ This set of objects is made to fix an old-laptop-screen to the board.
 #### 3.1. [File screen_stuff/screen_buttons.scad:](screen_stuff/screen_buttons.scad)
 
 To control the screen there's a keypad that needs to be fixed. The clip looks like this:
-| <img src="./media/screen_button_2.PNG" alt="View openscad" width=200;/> | <img src="./media/screen_button_2.PNG" alt="View openscad" width=200;/> |
+| <img src="./media/screen_button_1.PNG" alt="View openscad" width=200;/> | <img src="./media/screen_button_2.PNG" alt="View openscad" width=200;/> |
 |---|---|
 
 #### 3.2. [File screen_stuff/screen_speaker.scad:](screen_stuff/screen_speaker.scad)
@@ -63,7 +63,7 @@ I have a pair of small speakers from another screen that need to be fixed close 
 #### 3.3. [File screen_stuff/screen.scad:](screen_stuff/screen.scad)
 
 The actual screen with its clips to be attached to the board:
-| <img src="./media/screen_2.PNG" alt="View openscad" width=200;/> | <img src="./media/screen_2.PNG" alt="View openscad" width=200;/> |
+| <img src="./media/screen_1.PNG" alt="View openscad" width=200;/> | <img src="./media/screen_2.PNG" alt="View openscad" width=200;/> |
 |---|---|
 
 #### 3.4 [File screen_stuff/screen_control_board.scad:](screen_stuff/screen_control_board.scad)
@@ -85,14 +85,14 @@ A 3 power outlet (+ 3 USB) power strip with the attachment to the board:
 #### 5.1. [File skadis_rpy3aplus_clip.scad:](skadis_rpy3aplus_clip.scad)
 
 The attachmet for a Raspberry Pi 3A+ that has the HASSIO integrated. It connects to the screen through an HDMI cable.
-| <img src="./media/rpy_clip.PNG" alt="View openscad" width=200;/> |
-|---|
+| <img src="./media/rpy_clip.PNG" alt="View openscad" width="297"/> | <img src="./media/rpy_clip_back.jpg" alt="Printed clip, back side" width="150"/> | <img src="./media/rpy_clip_side.jpg" alt="Printed clip with the Raspberry Pi" width="267"/> |
+|---|---|---|
 
 ### 6. Assembly
 
 #### 6.1. [File assembly.scad:](assembly.scad)
 I used this file to check that some of the bigger object clips actually fitted into the board:
-| <img src="./media/assembly_2.PNG" alt="View openscad" height=185;/> | <img src="./media/assembly_2.PNG" alt="View openscad" height=185;/> |
+| <img src="./media/assembly_1.PNG" alt="View openscad" width="309"/> | <img src="./media/assembly_2.PNG" alt="View openscad" width="282"/> |
 |---|---|
 
 ## Printed and mounted view
@@ -100,4 +100,4 @@ I used this file to check that some of the bigger object clips actually fitted i
 With all printed and mounted has the following aspect :)
 
 
-<img src="./media/real_assembly.PNG" alt="Printed model" width=600;/>
+<img src="./media/real_assembly.jpg" alt="Printed model" width=600;/>

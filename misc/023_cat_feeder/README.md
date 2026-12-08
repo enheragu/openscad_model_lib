@@ -31,6 +31,6 @@ The assembly just needs to fix the motor on its slot and make use of a nail to f
 <img src="./../media/22_cat_feeder_printed_parts_assembly_2.jpg" width=29.3%;/>
 
 
-I also made use of a box for the electronics, taken from [this model](../17_sliding_lid_box/).
+I also made use of a box for the electronics, taken from [this model](../017_sliding_lid_box/).
 
 In my case is all integrated with Home Assistant to handle the automation.

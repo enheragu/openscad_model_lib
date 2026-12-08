@@ -8,6 +8,10 @@ In the following images the original piece, the first, second and final version 
 
 <img src="./../media/18_curtain_stepper_box_original.png" width=24.5%;/> <img src="./../media/18_curtains_steper_box_v1.png" width=24.5%;/> <img src="./../media/18_curtain_steper_box_v2.png" width=24.5%;/> <img src="./../media/18_curtain_steper_box_v3.png" width=24.5%;/>
 
+This is the printed base of the third version, with the brackets already in place:
+
+<img src="./../media/18_curtain_stepper_box_v3_base.jpg" alt="Printed base of the third version" width=40%;/>
+
 
 In my case is integrated with Home Assistant to handle the automation.
 
@@ -35,7 +39,7 @@ Is composed by four printed parts:
 <img src="./../media/18_curtain_stepper_box_v2_assembly_2.jpg" width=23%;/>
 <img src="./../media/18_curtain_stepper_box_v2_assembly_3.jpg" width=36%;/>
 
-I also made use of a box for the electronics, taken from [this model](../17_sliding_lid_box/). It is all mounted as in the following image:
+I also made use of a box for the electronics, taken from [this model](../017_sliding_lid_box/). It is all mounted as in the following image:
 
 
 <img src="./../media/18_curtain_stepper_box_v2_with_box.jpg" width=50%;/>

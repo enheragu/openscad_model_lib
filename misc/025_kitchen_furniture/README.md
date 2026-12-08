@@ -4,8 +4,8 @@ This is not a 3D printing project but a wood one. I used OpenScad to design the 
 
 The global view is the following:
 
-<img src="./media/all_design.png" height=300;/>
-<img src="./media/animated_view.gif" height=300;/>
+<img src="./media/all_design.png" width="467"/>
+<img src="./media/animated_view.gif" width="547"/>
 
 I opted for a modular design, as the complete version is a bit big and I might need to move to another house. The model is split into five modules:
 
@@ -20,4 +20,4 @@ I opted for a modular design, as the complete version is a bit big and I might n
 <img src="./media/module_2.jpeg" width=18%;/>
 
 
-Theres a map of all the material needed in `maedra_encargo.pdf` and a simplified BOM of the boards in `BOM maderas encargo.df`. A python script,`generate_bom.py`, is used to execute the openscad generation and extract the BOM, in a predefined format, from the log output of the .scad file. The result is stored in `bom_boards.csv`.
+Theres a map of all the material needed in `madera_encargo.pdf` and a simplified BOM of the boards in `BOM maderas encargo.pdf`. A python script,`generate_bom.py`, is used to execute the openscad generation and extract the BOM, in a predefined format, from the log output of the .scad file. The result is stored in `bom_boards.csv`.

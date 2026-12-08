@@ -17,7 +17,7 @@ The customizer ofers a set of options that you can play with. You will have two 
 
  |          Same percentage                   |             Complementary percentage              |
  :--------------------------------:|:--------------------------------:|
-<img src="./../media/3_screw_box_48-48.PNG" height=400;/> |  <img src="./../media/3_screw_box_13-83.PNG" height=400;/> |
+<img src="./../media/3_screw_box_48-48.PNG" width="256"/> |  <img src="./../media/3_screw_box_13-83.PNG" width="275"/> |
 
 I recommend printing one with most of the container and the other with little percentage as the cup, but it's up to you.
 

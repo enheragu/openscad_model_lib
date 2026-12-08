@@ -14,3 +14,9 @@ The result was quite nice :)
 Photo below of the process with the tubes and the final result.
 
 <img src="./../media/11_cat_tree_lid_tube.jpg" width=300;/> <img src="./../media/11_cat_tree_lid_result.jpg" width=300;/>
+
+## Shelf bracket
+
+There is also a bracket to fix a shelf to the tube, in `cat_tree_shelf_bracket.scad`. It is a half ring that goes around the tube, with a flat side and a hole for an M5 screw.
+
+<img src="./../media/11_cat_tree_shelf_bracket_scad.png" width=300;/>

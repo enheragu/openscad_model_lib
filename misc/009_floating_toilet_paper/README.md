@@ -10,16 +10,16 @@ This model can be found and edited in Thingiverse Customizer on [thing 6351781](
 
 The model itself has the following appearance:
 
-<img src="./../media/9_floating_toilet_paper_scad.png" height=300;/>
+<img src="./../media/9_floating_toilet_paper_scad.png" width="368"/>
 
 You can check it once printed:
 
-<img src="./../media/9_floating_toilet_paper_print.png" height=300;/>
+<img src="./../media/9_floating_toilet_paper_print.png" width="510"/>
 
 
 And also once installed :)
 
-<img src="./../media/9_floating_toilet_paper_bath1.png" height=300;/> <img src="./../media/9_floating_toilet_paper_bath2.jpeg" height=300;/>
+<img src="./../media/9_floating_toilet_paper_bath1.png" width="457"/> <img src="./../media/9_floating_toilet_paper_bath2.jpeg" width="225"/>
 
 And this is in my bathroom with some of them already placed!
 
