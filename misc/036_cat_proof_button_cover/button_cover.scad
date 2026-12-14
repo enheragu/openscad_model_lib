@@ -2,8 +2,9 @@
 // when it walks over them.
 //
 // The buttons are in a raised area, 5 mm over the border of the top face. The base is glued on
-// that border, around the end of the raised area, and its top is level with it. The lid lies on
-// both and turns around a hinge on the outer edge. It does not touch the glass of the buttons:
+// that border, around the end of the raised area: it fills the border from the outer edge to the
+// step, and its top is level with the raised area. The lid lies on both and turns around a hinge
+// on the outer edge. It does not touch the glass of the buttons:
 // there is an air gap over it, so that a paw on the lid is too far for them. It ends before the
 // grill.
 //
@@ -19,12 +20,10 @@
 /** [Appliance, measured from the photos] **/
 // Height of the raised area over the border
 step_height = 5;
-// Horizontal width of the slope from the border to the top of the raised area
-step_run = 5.2;
 // Depth of the top face, and chamfer of its outer corners [x, y]
 outer_depth = 144.3;
 outer_chamfer = [25, 15.3];
-// Flat top of the raised area: outer edge, front and back edges, and chamfer of its corners
+// Raised area, its step is vertical: outer edge, front and back edges, and chamfer of its corners
 plateau_x = 16.7;
 plateau_y = [17.7, 127.2];
 plateau_chamfer = [19.2, 12];
@@ -48,10 +47,13 @@ air_gap = 2;
 glass_margin = 1;
 // Width of glass, next to the grill, on which the lid rests. It is far from the buttons
 glass_rest = 2;
-// The border is rounded near its edge: the cover stays this far from it
-edge_inset = 1.5;
-// Gap between the base and the foot of the slope
-step_clearance = 0.8;
+// How far the cover stays inside the outer edge of the appliance, 0 to end flush with it
+edge_inset = 0;
+// Gap between the base and the step of the raised area, the slit seen from above
+step_clearance = 0.4;
+// Chamfer of the bottom edge of the base against the step: room for the first layer, that
+// spreads a bit, and for a rounded corner at the foot of the step
+foot_chamfer = 0.6;
 // Thickness of the double sided tape under the base, 0 for glue
 adhesive = 0;
 // Chamfer under the end of the lid, to lift it with a finger: [length, height]
@@ -68,8 +70,9 @@ knuckles = 7;
 hinge_clearance = 0.4;
 // The pin is a piece of filament
 pin_d = 1.75;
-// Extra diameter of the holes of the pin: tight in the base, loose in the lid
-pin_fit = [0.15, 0.45];
+// Extra diameter of the holes of the pin: tight in the base, loose in the lid. Horizontal holes
+// print narrower: with 0.15 in the base the filament did not go in
+pin_fit = [0.4, 0.65];
 
 /** [Other] **/
 part = "assembly"; // [assembly, open, print, base, lid, template]
@@ -77,8 +80,9 @@ part = "assembly"; // [assembly, open, print, base, lid, template]
 open_angle = 110;
 // Length of the appliance shown in the assemblies
 appliance_length = 120;
-// Thickness of the template, a flat copy of the base to check the measures
-template_height = 1;
+// The template is a flat copy of the base, with a rim as high as the base against the step
+template_thickness = 1;
+template_width = 3;
 // Small quantity to ensure cutting through
 epsilon = 0.1;
 $fn = 60;
@@ -123,7 +127,6 @@ module rounded_2d(r)
 
 module outer_2d() rounded_2d(outer_rounding) chamfered_2d(0, [0, outer_depth], outer_chamfer);
 module plateau_2d() rounded_2d(plateau_rounding) chamfered_2d(plateau_x, plateau_y, plateau_chamfer);
-module foot_2d() offset(delta = step_run) plateau_2d();
 module glass_2d() chamfered_2d(glass_x[0], glass_y, glass_chamfer, glass_x[1]);
 
 // Outline of lid and base
@@ -136,12 +139,14 @@ module cover_2d()
     }
 }
 
-module base_2d()
+// Room for the raised area, with the chamfer at the bottom. Outline is convex, so hull works
+module step_cut()
 {
-    rounded_2d(end_rounding) difference()
+    translate([0, 0, foot_chamfer]) linear_extrude(step_height) offset(r = step_clearance) plateau_2d();
+    hull()
     {
-        cover_2d();
-        offset(r = step_clearance) foot_2d();
+        translate([0, 0, foot_chamfer]) linear_extrude(epsilon) offset(r = step_clearance) plateau_2d();
+        translate([0, 0, -epsilon]) linear_extrude(epsilon) offset(r = step_clearance + foot_chamfer + epsilon) plateau_2d();
     }
 }
 
@@ -177,13 +182,23 @@ module on_axis(r, y0, y1)
 function knuckle_range(i, gap) = [i == 0 ? -epsilon : knuckle_y(i) + gap/2,
                                   i == knuckles - 1 ? outer_depth + epsilon : knuckle_y(i+1) - gap/2];
 
+// Base without the hinge
+module base_body()
+{
+    difference()
+    {
+        translate([0, 0, adhesive]) linear_extrude(step_height - adhesive) cover_2d();
+        translate([0, 0, adhesive]) step_cut();
+    }
+}
+
 module base()
 {
     difference()
     {
         union()
         {
-            translate([0, 0, adhesive]) linear_extrude(step_height - adhesive) base_2d();
+            base_body();
             // Even knuckles
             intersection()
             {
@@ -237,14 +252,10 @@ module appliance(length = appliance_length)
             outer_2d();
             square([length, outer_depth]);
         }
-        intersection()
+        linear_extrude(step_height) intersection()
         {
-            hull()
-            {
-                linear_extrude(epsilon) foot_2d();
-                translate([0, 0, step_height - epsilon]) linear_extrude(epsilon) plateau_2d();
-            }
-            cube([length, outer_depth, step_height]);
+            plateau_2d();
+            square([length, outer_depth]);
         }
     }
     color("LightSteelBlue") translate([0, 0, step_height - 0.3]) linear_extrude(0.3 + epsilon) glass_2d();
@@ -272,4 +283,12 @@ else if (part == "print")
     translate([0, 0, -adhesive]) base();
     translate([-5, 0, lid_top]) rotate([0, 180, 0]) lid();
 }
-else if (part == "template") linear_extrude(template_height) base_2d();
+else if (part == "template") translate([0, 0, -adhesive]) intersection()
+{
+    base_body();
+    union()
+    {
+        linear_extrude(adhesive + template_thickness) cover_2d();
+        linear_extrude(step_height + epsilon) offset(r = step_clearance + template_width) plateau_2d();
+    }
+}

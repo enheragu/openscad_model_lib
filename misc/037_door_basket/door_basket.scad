@@ -1,13 +1,14 @@
 // Baskets for the inner side of a closet door, with the same look as the can organizer
 // (033_can_organizer). Long boxes (sleeves of coffee capsules) stand at the back and small
 // things go in front. A comb that can be taken out keeps the boxes upright, and a second one
-// turned around holds another row in front. Without combs the basket is open.
+// turned around holds another row in front. The deeper version has a third row, held by a third
+// comb turned around too. Without combs the basket is open.
 //
 // The door is wider than the printer, so the width is split in modules that are placed side by
 // side. Each one is screwed or glued to the door by its back.
 //
-// Print it standing on its floor (part = "basket"), no supports needed. The comb is printed
-// standing too (part = "comb").
+// Print it standing on its floor (part = "basket", rows = 2 or 3), no supports needed. The comb
+// is printed standing too (part = "comb"), and it is the same for both baskets.
 
 /** [Boxes] **/
 // Section of the box: width along the door x depth
@@ -26,16 +27,32 @@ side_margin = 5;
 modules = 2;
 // Boxes side by side in each module. 0 for as many as fit in the door
 lanes = 0;
-// Depth of the part in front of the combs. 0 for another box
+// Rows of boxes. The first two are held by two combs back to back, and the third one by another
+// comb turned around, in front of the second row
+rows = 2; // [2, 3]
+// Depth of the part in front of the last comb. 0 for another box
 front_depth = 0;
+// Front corner cut at an angle, seen from above, for the basket next to the free edge of the door:
+// that corner moves towards the frame when the door opens. "right" is the side with x = width,
+// that is on the left looking at the basket from the front
+cut = "none"; // [none, right, left]
+// Size of the cut: [along the front, along the side]
+corner_cut = [16, 38];
 // Height of the back and the sides
 height = 75;
 // Height of the front
 front_height = 50;
 // Height of the comb. Boxes have to be lifted this much to take them out
 comb_height = 50;
-// Bumps at the ends of the comb that click in the sides of the basket. 0 to remove them
-click = 0.6;
+// Bumps at the ends of the comb that click in the windows of the sides of the basket: how much
+// they go into the sides. 0 to remove them
+click = 1;
+// Angle of the top of the clicks with the side: 45 comes out as easily as it goes in, more holds
+// it better and 90 does not come out. The bottom is always 45, to go in and to be printed
+click_angle = 60;
+// Gap between each end of the comb and the side of the basket. Less gap is less play, and the
+// clicks stay in on both sides even if the comb moves to one of them
+comb_gap = 0.2;
 // Chamfer at the bottom of the ends of the comb: guides it when it goes in, and makes room for
 // the first layers, that are printed a bit wider
 lead_in = 1;
@@ -52,6 +69,8 @@ band = 16;
 wall = 1.7;
 // The back is thicker, for the head of the screws
 back_wall = 3;
+// The floor carries the weight. With three rows it is deeper, so it is thicker
+floor_wall = rows == 3 ? 3 : wall;
 // Separators of the comb, between boxes. 1.2 are 3 perimeters: thinner than the walls, they are
 // protected between the boxes and leave room at the sides of the door
 fin = 1.2;
@@ -104,7 +123,21 @@ inner_width = width - 2*wall;
 // front of it, back to back
 comb_y = back_wall + cell_d;
 comb_front = comb_y + wall;
-depth = comb_front + wall + (front_depth > 0 ? front_depth : cell_d) + wall;
+// Back face of the plate of the third comb, turned around, and front face of the last plate
+third_y = comb_front + wall + cell_d;
+last_front = rows == 3 ? third_y + wall : comb_front + wall;
+depth = last_front + (front_depth > 0 ? front_depth : cell_d) + wall;
+// Plates of the combs, [y of the back face, turned around]
+plates = concat([[comb_y, 0], [comb_front, 1]], rows == 3 ? [[third_y, 1]] : []);
+// Ends of the line of the corner cut, made at x = width and mirrored for the left, and its
+// direction and its normal towards the outside
+cut_a = [width - corner_cut[0], depth];
+cut_b = [width, depth - corner_cut[1]];
+cut_u = (cut_b - cut_a)/norm(cut_b - cut_a);
+cut_n = [-cut_u[1], cut_u[0]];
+// The cut is set for each basket with $cut, so that the assembly only cuts the last one
+$cut = cut;
+function cut_dir() = $cut == "right" ? 1 : $cut == "left" ? -1 : 0;
 // Height of the clicks over the floor, at the left and at the right end of the comb. They are
 // different, so that each comb clicks in its own windows when they are back to back
 click_z = [0.35, 0.7]*comb_height;
@@ -112,11 +145,15 @@ click_length = 8;
 total_width = modules*outer_width + (modules-1)*module_gap;
 
 echo(str("Module (w x d x h): ", outer_width, " x ", depth + rim, " x ", height,
-         "  Boxes: ", modules, " x ", n_lanes, "  Total width: ", total_width,
-         "  Free height over the floor of the basket: ", wall + box_length + comb_height + 5));
+         "  Boxes: ", modules, " x ", n_lanes, " x ", rows, "  Total width: ", total_width,
+         "  Free height over the floor of the basket: ", floor_wall + box_length + comb_height + 5));
 assert(outer_width <= max_print_width, "Module too wide for the printer, use more modules");
 assert(total_width <= door_width - 2*side_margin, "Does not fit in the door, reduce lanes");
 assert(front_height >= comb_height, "The comb would be higher than the front");
+assert(comb_gap + click <= wall, "The clicks would come out of the sides of the basket");
+assert(rows == 2 || rows == 3, "Only 2 or 3 rows");
+assert(cut == "none" || depth - corner_cut[1] >= last_front + border/2,
+       "The corner cut reaches the windows of the last comb");
 
 // 2D pattern of rhombus for a size_x * size_y panel. Y is the printing direction:
 // cells are cut by all edges but the last one, that would be left as a bridge
@@ -189,12 +226,15 @@ module yz(thickness)
     linear_extrude(height = thickness) children();
 }
 
-// Left side. The right one is the same, mirrored, with the windows of the clicks swapped
-module side_wall(right = false)
+// Left side. The right one is the same, mirrored, with the windows of the clicks swapped. With
+// cut = true, its front ends at the corner cut
+module side_wall(right = false, cut = false)
 {
-    // Solid where the combs are, the clicks slide on it. Lattice at the back and at the front
-    back_part = comb_y + border/2;
-    front_start = comb_front + wall - border/2;
+    // Solid where the combs are, the clicks slide on it. Lattice between them: at the back, at the
+    // front and, with three rows, in the middle. Parts too short for a lattice stay solid
+    solid = concat([[comb_y, comb_front + wall]], rows == 3 ? [[third_y, third_y + wall]] : []);
+    end = cut ? depth - corner_cut[1] : depth;
+    edges = concat([0], [for (s = solid) each [s[0] + border/2, s[1] - border/2]], [end]);
     yz(wall)
     difference()
     {
@@ -203,17 +243,16 @@ module side_wall(right = false)
         intersection()
         {
             union()
-            {
-                lattice_holes(back_part, height, radius = 0);
-                translate([front_start, 0]) lattice_holes(depth - front_start, height, radius = 0);
-            }
+            for (k = [0:len(edges)/2 - 1])
+            if (edges[2*k + 1] - edges[2*k] > 2*border + cell/2)
+            translate([edges[2*k], 0]) lattice_holes(edges[2*k + 1] - edges[2*k], height, radius = 0);
             offset(delta = -border) side_outline_sharp();
         }
-        // Windows for the clicks of both combs
+        // Windows for the clicks of all the combs. The ones turned around have the clicks swapped
         if (click > 0)
-        for (c = [0, 1])
-        translate([comb_y + c*wall - tolerance/2,
-                   wall + click_z[(c + (right ? 1 : 0))%2] - (click_length + tolerance)/2])
+        for (plate = plates)
+        translate([plate[0] - tolerance/2,
+                   floor_wall + click_z[(plate[1] + (right ? 1 : 0))%2] - (click_length + tolerance)/2])
         square([wall + tolerance, click_length + tolerance]);
     }
 }
@@ -248,32 +287,66 @@ module back_panel()
     }
 }
 
+// With the corner cut, the lattice is shorter and leaves a solid border at the cut too
 module front_panel()
 {
+    c = cut_dir() == 0 ? 0 : corner_cut[0];
     translate([0, depth - wall, 0])
     xz(wall)
     difference()
     {
         square([width, front_height]);
-        lattice_holes(width, front_height);
+        translate([cut_dir() < 0 ? c : 0, 0]) lattice_holes(width - c, front_height);
     }
+}
+
+// Places the parts of the corner cut, made at x = width, at its side
+module at_cut()
+{
+    if (cut_dir() < 0) translate([width, 0, 0]) mirror([1, 0, 0]) children();
+    else children();
+}
+
+// Band along the line of the corner cut, between distances v1 and v2 from it (positive outside),
+// longer by e at both ends
+module cut_band(v1, v2, e = 5)
+{
+    polygon([cut_a - e*cut_u + v1*cut_n, cut_b + e*cut_u + v1*cut_n,
+             cut_b + e*cut_u + v2*cut_n, cut_a - e*cut_u + v2*cut_n]);
 }
 
 // Footprint, with the front corners rounded. A bigger radius would leave the corner thinner
 // than the walls
 module footprint()
 {
+    if (cut_dir() == 0)
     round_2d(wall + 0.3) square([width, depth]);
+    else
+    round_2d(wall + 0.3)
+    difference()
+    {
+        square([width, depth]);
+        at_cut() cut_band(0, 50);
+    }
     square([width, depth/2]);
 }
 
 module floor_panel()
 {
-    linear_extrude(height = wall)
+    linear_extrude(height = floor_wall)
     difference()
     {
         footprint();
+        if (cut_dir() == 0)
         lattice_holes(width, depth, floor_cell);
+        // Solid border along the corner cut too
+        else
+        round_2d(rounding)
+        intersection()
+        {
+            lattice_holes(width, depth, floor_cell);
+            offset(delta = -border) footprint();
+        }
     }
 }
 
@@ -291,38 +364,81 @@ module front_rim()
     }
 }
 
+// Top edges of the sides, seen from the side: the flat one and the one at 45 degrees
+top_edges = [[[0, height], [depth - (height - front_height), height]],
+             [[depth - (height - front_height), height], [depth, front_height]]];
+
+// Strip of depth d under the edge from p1 to p2 of the side view, longer at both ends to cover
+// the corner
+module rim_strip(p1, p2, d)
+{
+    u = (p2 - p1)/norm(p2 - p1);
+    n = [u[1], -u[0]];
+    a = p1 - 10*u;
+    b = p2 + 10*u;
+    polygon([a - n, b - n, b + d*n, a + d*n]);
+}
+
 // Thicker top edge of the left side, outside of it, along the top and the 45 degrees part.
-// Its bottom is at 45 degrees too
+// Its bottom is at 45 degrees too. It goes epsilon into the side, as the front rim does, so that
+// both are one piece: just touching, the right side and its rim would only share an edge,
+// because 2D operations round the width a bit
 module side_rim()
 {
-    top_end = depth - (height - front_height);
-    // Strip of depth d under the edge from p1 to p2, longer at both ends to cover the corner
-    module strip(p1, p2, d)
+    intersection()
     {
-        u = (p2 - p1)/norm(p2 - p1);
-        n = [u[1], -u[0]];
-        a = p1 - 10*u;
-        b = p2 + 10*u;
-        polygon([a - n, b - n, b + d*n, a + d*n]);
+        translate([-rim, 0, 0]) yz(rim + epsilon) side_outline();
+        for (edge = top_edges)
+        hull()
+        {
+            translate([-epsilon, 0, 0]) yz(2*epsilon) rim_strip(edge[0], edge[1], border + rim);
+            translate([-rim, 0, 0]) yz(epsilon) rim_strip(edge[0], edge[1], border);
+        }
+    }
+}
+
+// The same thicker edge along the corner cut, following the top of the sides
+module cut_rim()
+{
+    // Thin sheet at distance v outside the cut, with depth d under the top edge
+    module sheet(edge, v, d)
+    {
+        intersection()
+        {
+            linear_extrude(height = height + 10) cut_band(v, v + epsilon, 10);
+            translate([-10, 0, 0]) yz(width + 20) rim_strip(edge[0], edge[1], d);
+        }
     }
 
     intersection()
     {
-        translate([-rim, 0, 0]) yz(rim + epsilon) side_outline();
-        for (edge = [[[0, height], [top_end, height]], [[top_end, height], [depth, front_height]]])
+        at_cut()
+        for (edge = top_edges)
         hull()
         {
-            translate([-epsilon, 0, 0]) yz(epsilon) strip(edge[0], edge[1], border + rim);
-            translate([-rim, 0, 0]) yz(epsilon) strip(edge[0], edge[1], border);
+            sheet(edge, -epsilon, border + rim);
+            sheet(edge, rim, border);
         }
+        rim_limit();
+        translate([-rim - epsilon, 0, 0]) yz(width + 2*rim + 2*epsilon) side_outline();
     }
+}
+
+// Rims are at most rim away from the walls, and they go around the corners
+module rim_limit()
+{
+    linear_extrude(height = height + 1) offset(r = rim) footprint();
 }
 
 module basket()
 {
     front_rim();
-    side_rim();
-    translate([width, 0, 0]) mirror([1, 0, 0]) side_rim();
+    // The rim of the side of the corner cut ends at the cut
+    if (cut_dir() < 0) intersection() { side_rim(); rim_limit(); }
+    else side_rim();
+    if (cut_dir() > 0) intersection() { translate([width, 0, 0]) mirror([1, 0, 0]) side_rim(); rim_limit(); }
+    else translate([width, 0, 0]) mirror([1, 0, 0]) side_rim();
+    if (cut_dir() != 0) cut_rim();
     intersection()
     {
         union()
@@ -330,8 +446,10 @@ module basket()
             floor_panel();
             back_panel();
             front_panel();
-            side_wall();
-            translate([width, 0, 0]) mirror([1, 0, 0]) side_wall(right = true);
+            side_wall(cut = cut_dir() < 0);
+            translate([width, 0, 0]) mirror([1, 0, 0]) side_wall(right = true, cut = cut_dir() > 0);
+            // Solid wall along the corner cut, it is the corner that gets the knocks
+            if (cut_dir() != 0) at_cut() linear_extrude(height = height) cut_band(-wall, epsilon);
         }
         // Rounds the corners of the front and the top
         linear_extrude(height = height) footprint();
@@ -340,17 +458,18 @@ module basket()
 }
 
 // Comb, in its place inside the basket: a plate in front of the boxes and fins between them.
-// Fins rest on the back, and the clicks keep it from moving forward or up. With second = true,
-// the same comb turned around, holding the row in front: fins rest on the front of the basket
-module comb(second = false)
+// Fins rest on the back, and the clicks keep it from moving forward or up. With position 1, the
+// same comb turned around, holding the second row: fins rest on the front of the basket, or on
+// the plate of the third comb, that is position 2
+module comb(position = 0)
 {
-    if (second)
-    translate([width, 2*comb_front, 0]) rotate([0, 0, 180]) comb();
+    if (position > 0)
+    translate([width, comb_y + wall + plates[position][0], 0]) rotate([0, 0, 180]) comb();
     else
-    translate([0, 0, wall])
+    translate([0, 0, floor_wall])
     {
-        plate_width = inner_width - 2*tolerance;
-        translate([wall + tolerance, comb_y, 0])
+        plate_width = inner_width - 2*comb_gap;
+        translate([wall + comb_gap, comb_y, 0])
         {
             xz(wall)
             difference()
@@ -364,7 +483,7 @@ module comb(second = false)
                 }
                 // One hole per box, fins are on the solid part between them
                 for (i = [0:n_lanes-1])
-                translate([i*(cell_w + fin) - tolerance + cell_w/2, comb_height/2])
+                translate([i*(cell_w + fin) - comb_gap + cell_w/2, comb_height/2])
                 round_2d(rounding)
                 offset(delta = -rib/2)
                 polygon([[-cell_w/2, 0], [0, -(comb_height/2 - border)], [cell_w/2, 0], [0, comb_height/2 - border]]);
@@ -377,10 +496,11 @@ module comb(second = false)
             click_bump();
         }
 
+        // Fins go epsilon into the plate, so that both are one piece
         fin_length = comb_y - back_wall - tolerance;
         for (i = [1:n_lanes-1])
         translate([wall + i*cell_w + (i-1)*fin, comb_y - fin_length, 0])
-        yz(fin) fin_2d(fin_length, comb_height);
+        yz(fin) fin_2d(fin_length + epsilon, comb_height);
     }
 }
 
@@ -396,22 +516,22 @@ module fin_2d(length, height)
     }
 }
 
-// Bump at the left end of the plate, at 45 degrees at the top and at the bottom so that it
-// clicks in and out of the window of the side
+// Bump at the left end of the plate. The bottom is at 45 degrees, so that it goes in and it can
+// be printed, and the top at click_angle, that is what holds the comb in the window of the side
 module click_bump()
 {
-    out = tolerance + click;
+    out = comb_gap + click;
     l = click_length/2;
     xz(wall)
-    polygon([[epsilon, -l], [epsilon, l], [-out, l - out], [-out, -l + out]]);
+    polygon([[epsilon, -l], [epsilon, l], [-out, l - out/tan(click_angle)], [-out, -l + out]]);
 }
 
-// Boxes standing in their place
-module boxes(rows = 1)
+// Boxes standing in their place, in the first n rows
+module boxes(n = 1)
 {
-    for (i = [0:n_lanes-1], j = [0:rows-1])
+    for (i = [0:n_lanes-1], j = [0:n-1])
     translate([wall + i*(cell_w + fin) + box_clearance/2,
-               (j == 0 ? back_wall : comb_front + wall) + box_clearance/2, wall])
+               (j == 0 ? back_wall : plates[j][0] + wall) + box_clearance/2, floor_wall])
     cube([box_size[0], box_size[1], box_length]);
 }
 
@@ -419,7 +539,7 @@ module boxes(rows = 1)
 module small_things()
 {
     for (p = [[0.1, 30, 60], [0.4, 50, 45], [0.75, 25, 70]])
-    translate([width*p[0], comb_front + wall + 4, wall])
+    translate([width*p[0], last_front + 4, floor_wall])
     cube([p[1], cell_d - 8, p[2]]);
 }
 
@@ -432,24 +552,25 @@ module door()
 
 if (part == "basket") basket();
 // Printed standing, as it is used
-else if (part == "comb") translate([0, 0, -wall]) comb();
+else if (part == "comb") translate([0, 0, -floor_wall]) comb();
 else if (part == "assembly")
 {
-    // Two levels: open baskets below, and boxes above, with one row or two
+    // Two levels: open baskets below, and boxes above, all the rows in the first module and one
+    // in the others
     color("BurlyWood") door();
     for (m = [0:modules-1]) translate([m*(outer_width + module_gap), 0, 0])
+    let ($cut = m == modules - 1 ? cut : "none")
     {
         color("SteelBlue") basket();
         color("Khaki") small_things();
 
-        rows = m == 0 ? 2 : 1;
+        filled = m == 0 ? rows : 1;
         translate([0, 0, level_gap])
         {
             color("SteelBlue") basket();
-            color("LightSteelBlue") comb();
-            if (rows == 2) color("LightSteelBlue") comb(second = true);
-            color("SaddleBrown") boxes(rows);
-            if (rows == 1) color("Khaki") small_things();
+            for (c = [0:filled-1]) color("LightSteelBlue") comb(c);
+            color("SaddleBrown") boxes(filled);
+            if (filled == 1) color("Khaki") small_things();
         }
     }
 }
