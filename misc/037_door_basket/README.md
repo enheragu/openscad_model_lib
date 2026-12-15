@@ -1,10 +1,14 @@
 # Door basket
 
-> I have printed one basket and one comb. The basket is fine, but the first comb was too loose and came out with the smallest touch. Its clicks are deeper and hold better now, without changing the basket. This new comb and the triples are not printed yet.
+> Printed and in use on my closet door: four baskets, a triple and a triple with its corner cut. The first comb was too loose and came out with the smallest touch, so its clicks are deeper now. The basket did not change.
 
 Baskets for the inner side of a closet door, made for sleeves of Nespresso capsules (38 x 38 x 280 mm) standing up. It has the same look as the [can organizer](../033_can_organizer), which lives in the same closet.
 
 The sleeves stand in a row at the back, and small things go in front. A comb keeps the sleeves upright and can be taken out, so the same basket can be open. A second comb, the same part turned around, holds another row of sleeves in front. There is a deeper version, the triple, with a third row held by a third comb.
+
+| Two baskets | Two baskets, one level below | Two triples, one with its corner cut |
+|:----:|:----:|:----:|
+| <img src="./../media/37_door_basket_printed_top.jpg" alt="Two baskets on the door, with sleeves of capsules at the back and boxes and chocolate in front" width="270"/> | <img src="./../media/37_door_basket_printed_middle.jpg" alt="Two baskets on the door, with boxes of tea, sleeves and bags of spices" width="270"/> | <img src="./../media/37_door_basket_printed_triples.jpg" alt="Two triples on the door, the left one with its corner cut and the right one with sleeves and a comb" width="270"/> |
 
 | On the door | Basket and comb | Two triples |
 |:----:|:----:|:----:|
