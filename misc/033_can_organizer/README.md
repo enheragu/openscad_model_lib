@@ -5,9 +5,9 @@ Parametric and stackable organizer for food cans. Cans lie on their side and rol
 
 | Stacks of each type, with some empty levels | Side view of a `medium` stack |
 |:----:|:----:|
-| <img src="./../media/33_can_organizer_stack.png" alt="Stacks of each type" width="301"/> | <img src="./../media/33_can_organizer_side.png" alt="Side view of a stack" width="343"/> |
+| <img src="./../media/33_can_organizer_stack.png" alt="Stacks of each type" width="366"/> | <img src="./../media/33_can_organizer_side.png" alt="Side view of a stack" width="343"/> |
 
-Only the floor is tilted (5 degrees). Modules are flat at the top and at the bottom, so all the modules of a type are the same. Each type has its own width and is stacked with others of the same type. Five levels of `standard_400g` or `medium` are as high as four levels of `flat`, while `small` is as low as its cans allow. There is also a lid for each type, that closes the stack, keeps the walls in place and can be used as a small shelf.
+Only the floor is tilted (5 degrees). Modules are flat at the top and at the bottom, so all the modules of a type are the same. Each type has its own width and is stacked with others of the same type. Five levels of `standard_400g` or `medium` are as high as four levels of `flat` or `large`, while `small` is as low as its cans allow. There is also a lid for each type, that closes the stack, keeps the walls in place and can be used as a small shelf.
 
 These are the first two modules I printed, for 400g cans. They are from a previous version: the current one has a thicker front edge and two guides at the back.
 
@@ -19,18 +19,19 @@ These are the first two modules I printed, for 400g cans. They are from a previo
 
 Each module holds three cans, one behind the other. Cans are measured over the rims, which is the widest part:
 
-| `can_type` | Biggest can (diameter x height) | Also used for | Module (width x depth x height) | Module | Lid |
+| `can_type` | Fits up to (diameter x height) | Used for | Module (width x depth x height) | Module | Lid |
 |:----|:----:|:----:|:----:|:----:|:----:|
-| `standard_400g` | 75 x 112 mm | | 130 x 219 x 89 mm | 99 g, 3h 04min | 46 g, 46min |
-| `medium` | 75 x 77 mm | 67 x 72 mm | 87 x 219 x 89 mm | 77 g, 2h 21min | 32 g, 33min |
-| `flat` | 86 x 55 mm | 78 x 43 mm | 65 x 249 x 111 mm | 96 g, 2h 49min | 27 g, 29min |
-| `small` | 67 x 42 mm | 64 x 40 mm | 52 x 219 x 81 mm | 66 g, 2h 00min | 20 g, 23min |
+| `standard_400g` | 75 x 112 mm | 75 x 112 mm | 130 x 219 x 89 mm | 99 g, 3h 04min | 46 g, 46min |
+| `medium` | 75 x 80 mm | 75 x 77 and 67 x 72 mm, glass jars of 67 x 80 mm | 90 x 219 x 89 mm | 80 g, 2h 22min | 33 g, 34min |
+| `large` | 86 x 85 mm | 85 x 85 mm | 95 x 249 x 111 mm | 106 g, 3h 14min | 38 g, 39min |
+| `flat` | 86 x 55 mm | 86 x 55 and 78 x 43 mm | 65 x 249 x 111 mm | 96 g, 2h 49min | 27 g, 29min |
+| `small` | 67 x 42 mm | 67 x 42 and 64 x 40 mm | 52 x 219 x 81 mm | 66 g, 2h 00min | 20 g, 23min |
 
-Weight and time are the ones given by Bambu Studio for a P1S, with PLA, 0.24mm layers and the Arachne wall generator. Cans stick out 1 to 2 cm at the front, the deepest one (`flat`) needs a shelf of 265 mm.
+Weight and time are the ones given by Bambu Studio for a P1S, with PLA, 0.24mm layers and the Arachne wall generator. Cans stick out 1 to 2 cm at the front, the deepest ones (`flat` and `large`) need a shelf of 265 mm. `large` takes cans of up to 86 mm, as `flat`, so that both stacks have the same depth and height and line up when placed side by side.
 
 Height of the stack with its lid, in mm:
 
-| Levels | `standard_400g`, `medium` | `flat` | `small` |
+| Levels | `standard_400g`, `medium` | `flat`, `large` | `small` |
 |:----:|:----:|:----:|:----:|
 | 2 | 184 | 229 | 168 |
 | 3 | 273 | 340 | 249 |

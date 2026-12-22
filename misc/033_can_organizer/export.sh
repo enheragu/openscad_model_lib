@@ -3,7 +3,7 @@
 # Usage: ./export.sh [can_type ...]   (all the ones below by default)
 cd "$(dirname "$0")" || exit 1
 types=("$@")
-[ ${#types[@]} -eq 0 ] && types=(standard_400g medium flat small)
+[ ${#types[@]} -eq 0 ] && types=(standard_400g medium flat small large)
 
 export_stl()
 {

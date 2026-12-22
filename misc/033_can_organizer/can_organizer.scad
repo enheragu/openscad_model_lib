@@ -11,8 +11,10 @@
 // Print it standing on its back (part = "print"), no supports needed.
 
 /** [Can Info] **/
-// Biggest can of each type: standard_400g 75x112, medium 75x77, flat 86x55, small 67x42
-can_type = "standard_400g"; // [standard_400g, medium, flat, small, custom]
+// Biggest can that fits in each type: standard_400g 75x112, medium 75x80 (75x77 cans and
+// 67x80 glass jars), flat 86x55, small 67x42, large 86x85 (85x85 cans, as deep as flat so
+// that both stacks line up)
+can_type = "standard_400g"; // [standard_400g, medium, flat, small, large, custom]
 // Measure the can over the rims (widest diameter)
 custom_diam = 75;
 custom_height = 112;
@@ -77,9 +79,10 @@ corner_fn = 12;
 
 // [biggest diameter, tallest can, shortest can, outer width (0 to fit the can), height ratio]
 can = can_type == "standard_400g" ? [75, 112, 112, 126.5, [1, 1]]
-    : can_type == "medium"        ? [75, 77, 70, 0, [1, 1]]
+    : can_type == "medium"        ? [75, 80, 70, 0, [1, 1]]
     : can_type == "flat"          ? [86, 55, 42, 0, [4, 5]]
     : can_type == "small"         ? [67, 42, 39, 0, [1, 0]]
+    : can_type == "large"         ? [86, 85, 85, 0, [4, 5]]
     : [custom_diam, custom_height, custom_shortest, 0, [1, 0]];
 
 can_d = can[0];
