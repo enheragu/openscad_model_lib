@@ -94,6 +94,16 @@ arm_gap = 0.5;
 // Width and height of its tip. Smaller than the button, that is 8.5 x 2.8, to push only the button
 arm_tip = [5, 2];
 
+/** [Cable tie] **/
+// Two legs at the sides of the plug, under the lid. A cable tie goes around both and fixes the plug.
+// Space between them, for the plug
+plug_room = 14.4;
+// Width and thickness of the legs
+tie_leg = [4, 2.7];
+// Width of the notches for the tie, and depth: [at the sides, at the back]
+tie_width = 4.2;
+tie_notch = [1, 1.4];
+
 /** [Other] **/
 part = "assembly"; // [assembly, open, exploded, section, base, frame, lid, template, check]
 open_angle = 180;
@@ -143,6 +153,9 @@ module reader_2d(grow = 0)
 }
 
 module box(x, y, z) translate([x[0], y[0], z[0]]) cube([x[1] - x[0], y[1] - y[0], z[1] - z[0]]);
+
+// Middle of the cable tie: between the reader and the hinge
+tie_y = reader[1] + 6;
 
 // Outer shape of the case, with the front edges chamfered. Outline is convex, so hull works
 module outer_2d() hull() for (x = [-1, 1], y = [out_top + corner_r, bottom - corner_r])
@@ -239,6 +252,32 @@ module power_arm()
     }
 }
 
+// The legs end before the lower edge of the case, so they are not seen
+module cable_tie()
+{
+    x0 = plug_room/2;
+    x1 = x0 + tie_leg[0];
+    end = bottom - 1.2;
+    module leg() polygon([[x0, reader[1] - 5], [x1 + 4, reader[1] - 5], [x1 + 4, reader[1] - 1.5], [x1, reader[1] + 2.5],
+                          [x1, end - 1], [x1 - 1, end], [x0 + 1, end], [x0, end - 1]]);
+    translate([usb_x, 0, 0]) both_sides() difference()
+    {
+        union()
+        {
+            linear_extrude(base_thickness) leg();
+            // Thicker under the reader
+            linear_extrude(tie_leg[1]) intersection()
+            {
+                leg();
+                translate([0, reader[1] + 1]) square(50);
+            }
+        }
+        // Notches: the tie does not slide, and does not touch the wall
+        translate([x1 - tie_notch[0], tie_y - tie_width/2, -1]) cube([5, tie_width, 10]);
+        translate([0, tie_y - tie_width/2, -1]) cube([50, tie_width, 1 + tie_notch[1]]);
+    }
+}
+
 module base()
 {
     linear_extrude(base_thickness) plate_2d();
@@ -249,6 +288,7 @@ module base()
     }
     both_sides() chin_side();
     power_arm();
+    cable_tie();
 }
 
 /** Frame **/
@@ -411,12 +451,12 @@ else if (part == "lid") translate([0, bottom, front]) rotate([0, 180, 0]) real()
 else if (part == "template") real() template();
 else if (part == "check") intersection()
 {
-    if (check == "base_reader" || check == "base_frame") base();
+    if (check == "base_reader" || check == "base_frame" || check == "base_plug") base();
     else if (check == "frame_reader") frame();
     else turned_lid(open_angle);
     if (check == "base_frame") frame();
     else if (check == "lid_base") base();
     else if (check == "lid_frame") frame();
-    else if (check == "lid_plug") placed_plug();
+    else if (check == "lid_plug" || check == "base_plug") placed_plug();
     else placed_reader(true);
 }

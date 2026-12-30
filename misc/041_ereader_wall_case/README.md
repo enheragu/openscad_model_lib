@@ -9,7 +9,7 @@ Wall case for an old Sony Reader PRS-T1 (6", 2011) used as a control panel. Only
 | Part | Size (mm) | Weight | Time |
 |:----:|:----:|:----:|:----:|
 | `template` | 110 x 173 x 2 | 5 g | 13 min |
-| `base` | 117.8 x 190.1 x 14.2 | 27 g | 40 min |
+| `base` | 117.8 x 190.1 x 14.2 | 28 g | 41 min |
 | `frame` | 117.8 x 145.9 x 14.2 | 24 g | 35 min |
 | `lid` | 110.2 x 45.3 x 6.1 | 10 g | 15 min |
 
@@ -18,6 +18,7 @@ Besides the printed parts:
 - 4 round magnets, 4.8 x 1.8 mm, and glue. The lid should open with a pull of about 140 g. With 5.8 x 1.8 mm it would be about 170 g.
 - 2 pieces of 1.75 mm filament, 13 mm long, as pins of the hinge.
 - Double sided tape or adhesive strips, up to 26 mm wide.
+- A cable tie, up to 3.6 mm wide and at least 100 mm long, so that pulling the cable does not pull the reader. Better a reusable one, to take the plug out without cutting it.
 - A micro USB cable. The plug of a straight one shows about 1 cm under the case, and one with a left or right angle is hidden if its cable goes to the left, away from the power button.
 
 ## Template
@@ -52,7 +53,7 @@ Print the parts as exported, no supports needed. PLA works, but PETG is better f
 3. Stick the base to the wall, with tape near its four corners. Clean the wall with alcohol first.
 4. Stand the reader on the base.
 5. Push the frame until it clicks. To take it off, pull from the notch at its top.
-6. Plug the cable, from below.
+6. Plug the cable, from below, and put the cable tie around the plug and the two legs of the base, with its head at one side. Tighten it just enough to hold the plug.
 7. Close the lid. To open it, lift its upper edge from the side of the screen.
 
 ## Measures
@@ -65,5 +66,6 @@ Width, height and thickness are the official ones, and the rest come from the dr
 - `chin`: how far the case goes under the reader, to hide the plug.
 - `click_bar`, `click_ridge`: how strong the clicks of the frame are. A shorter or thicker bar holds more.
 - `arm`, `arm_gap`: thickness of the arm of the power button, and how far it is from the button.
+- `plug_room`, `tie_width`: space for the plug between the legs of the cable tie, and width of their notches.
 - `magnet`, `magnet_fit`: size of the magnets, from 3 x 1 to 8 x 3 mm, and room in their pockets.
 - `holes`: holes of the base, to save plastic. The corners are for the tape.
