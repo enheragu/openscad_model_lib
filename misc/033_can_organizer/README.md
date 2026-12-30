@@ -9,9 +9,9 @@ Parametric and stackable organizer for food cans. Cans lie on their side and rol
 
 Only the floor is tilted (5 degrees). Modules are flat at the top and at the bottom, so all the modules of a type are the same. Each type has its own width and is stacked with others of the same type. Five levels of `standard_400g` or `medium` are as high as four levels of `flat` or `large`, while `small` is as low as its cans allow. There is also a lid for each type, that closes the stack, keeps the walls in place and can be used as a small shelf.
 
-These are the first two modules I printed, for 400g cans. They are from a previous version: the current one has a thicker front edge and two guides at the back.
+A `medium` stack next to a `large` module, and a `standard_400g` stack:
 
-<img src="./../media/33_can_organizer_v1.jpg" alt="First version, with 400g cans" width="358"/>
+<img src="./../media/33_can_organizer_shelf_medium.jpg" alt="Medium stack with cans and glass jars, next to a large module" width="64%"/> <img src="./../media/33_can_organizer_shelf_400g.jpg" alt="Stack of 400g modules" width="32%"/>
 
 ## Parts
 
