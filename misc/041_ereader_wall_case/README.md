@@ -9,8 +9,8 @@ Wall case for an old Sony Reader PRS-T1 (6", 2011) used as a control panel. Only
 | Part | Size (mm) | Weight | Time |
 |:----:|:----:|:----:|:----:|
 | `template` | 110 x 173 x 2 | 5 g | 13 min |
-| `base` | 117.8 x 190.1 x 14.2 | 28 g | 41 min |
-| `frame` | 117.8 x 145.9 x 14.2 | 24 g | 35 min |
+| `base` | 117.8 x 190.1 x 14.2 | 29 g | 44 min |
+| `frame` | 117.8 x 145.9 x 14.2 | 24 g | 37 min |
 | `lid` | 110.2 x 45.3 x 6.1 | 10 g | 15 min |
 
 Besides the printed parts:
@@ -52,7 +52,7 @@ Print the parts as exported, no supports needed. PLA works, but PETG is better f
 2. Glue the four magnets. Before that, check that each pair attracts.
 3. Stick the base to the wall, with tape near its four corners. Clean the wall with alcohol first.
 4. Stand the reader on the base.
-5. Push the frame until it clicks. To take it off, pull from the notch at its top.
+5. Slide the frame down along the rails of the base until it clicks. It needs about 15 cm free above the case. To take it off, push it up from both sides.
 6. Plug the cable, from below, and put the cable tie around the plug and the two legs of the base, with its head at one side. Tighten it just enough to hold the plug.
 7. Close the lid. To open it, lift its upper edge from the side of the screen.
 
@@ -64,7 +64,8 @@ Width, height and thickness are the official ones, and the rest come from the dr
 
 - `gap`, `front_gap`: room around the reader and in front of it.
 - `chin`: how far the case goes under the reader, to hide the plug.
-- `click_bar`, `click_ridge`: how strong the clicks of the frame are. A shorter or thicker bar holds more.
+- `rail_gap`, `rail_tight`: gap between the rails and the frame, while it slides and in its place. More if it does not slide well, or does not get to the end.
+- `click`, `click_bar`: how strong the clicks that keep the frame down are. A shorter or thicker bar holds more.
 - `arm`, `arm_gap`: thickness of the arm of the power button, and how far it is from the button.
 - `plug_room`, `tie_width`: space for the plug between the legs of the cable tie, and width of their notches.
 - `magnet`, `magnet_fit`: size of the magnets, from 3 x 1 to 8 x 3 mm, and room in their pockets.

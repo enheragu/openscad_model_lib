@@ -2,7 +2,7 @@
 // the row of buttons are under a lid, that opens downwards when they are needed.
 //
 // The base is stuck to the wall with double sided tape. The reader stands on it, and the frame is
-// pushed over both until it clicks. The lid turns around two pins of 1.75 mm filament, and two pairs
+// slides down over both, along two rails, until it clicks. The lid turns around two pins of 1.75 mm filament, and two pairs
 // of magnets keep it closed. The bottom is open for the USB cable, and the power button of the
 // reader is pressed from below, through a flexible arm of the base.
 //
@@ -74,16 +74,23 @@ block_x = 43;
 // Room under the edge of the lid, to lift it with a finger: [width, height, depth]
 grip = [30, 0.7, 3];
 
-/** [Clicks of the frame] **/
-// Center of the clicks, from the top of the reader
-click_y = [30, 118];
-// Each click is a ridge in the middle of a thin bar of the base: length and thickness of the bar.
-// A shorter or thicker bar holds more
-click_bar = [40, 2];
+/** [Rails of the frame] **/
+// The frame slides down along two rails of the base. Parts of each rail, from the top of the reader:
+// the click is in the space between them
+rails = [[3, 68], [120, 133]];
+// How much they stick out, and gap with the groove of the frame
+rail = 1.6;
+rail_gap = 0.25;
+// Gap when the frame is in its place: both ends of the rails get tight in the last centimeter
+rail_tight = 0.08;
 // They are higher than the base: the back edges of the reader are rounded, and leave room for them
-click_height = 2.4;
-click_ridge = 0.7;
-click_length = 14;
+rail_height = 4;
+// One click at each side, so that the frame does not go up alone: a bump in the middle of a thin bar
+// of the base. Center, length and thickness of the bar
+click_y = 94;
+click_bar = [40, 2];
+// How much it sticks out from the rail. More than 1.4*rail_gap, or it does not hold
+click = 0.6;
 
 /** [Power button] **/
 // Arm that is pressed from below: thickness, height, and how much its end sticks out of the case
@@ -109,6 +116,8 @@ part = "assembly"; // [assembly, open, exploded, section, base, frame, lid, temp
 open_angle = 180;
 // Pair of pieces that the check intersects: it has to be empty
 check = "base_reader";
+// How much the frame is lifted in the check
+lift = 0;
 // Small quantity to ensure cutting through
 epsilon = 0.1;
 $fn = 64;
@@ -132,7 +141,7 @@ pad_r = (magnet[0] + magnet_fit[0])/2 + 1.15;
 // As far from the hinge as possible: next to the ledge of the reader
 magnet_y = reader_bottom(magnet_x) + rest_gap + ledge + 0.7 + pad_r;
 pad_z = block_z + 0.3;
-ridge_z = click_height/2 + 0.1;
+rail_z = rail_height - rail - 0.1;
 
 assert(block_z - magnet[1] - magnet_fit[1] >= 1.2, "The base is too thin under the magnets");
 assert(magnet_x + pad_r < lid_x && magnet_x - magnet[0]/2 - 1 > block_x, "The magnets do not fit in the corners");
@@ -178,17 +187,47 @@ module plate_2d()
         translate([-plate_x, in_top + 0.2]) square([2*plate_x, reader_bottom(plate_x) - in_top + 1]);
         offset(r = 4) offset(delta = -4) for (h = holes) translate([-h[0], h[1]]) square([2*h[0], h[2] - h[1]]);
         // Bars of the clicks
-        for (x = [-1, 1], y = click_y) translate([x*(plate_x - click_bar[1] - 0.5), y])
+        for (x = [-1, 1]) translate([x*(plate_x - click_bar[1] - 0.5), click_y])
             square([1, click_bar[0]], center = true);
     }
 }
 
-// grow: for the groove of the frame
-module ridge(y, grow = 0)
+// Triangle that sticks out r from the base, from y0 to y1. Its ends are r0 and r1
+module rail_part(y0, y1, r0, r1)
 {
-    r = click_ridge + grow;
-    translate([plate_x, y + click_length/2 + 2*grow, ridge_z]) rotate([90, 0, 0]) linear_extrude(click_length + 4*grow)
+    module end(y, r) translate([plate_x, y, rail_z]) rotate([90, 0, 0]) linear_extrude(0.01)
         polygon([[-1, -r], [0, -r], [r, 0], [0, r], [-1, r]]);
+    hull() { end(y0, r0); end(y1, r1); }
+}
+
+module base_rail()
+{
+    box([plate_x - click_bar[1], plate_x], [rails[0][0], rails[1][1]], [0, rail_height]);
+    for (y = rails)
+    {
+        // Pointed at the top, to find the groove easily
+        rail_part(y[0], y[0] + 5, 0.6, rail);
+        rail_part(y[0] + 5, y[1], rail, rail);
+    }
+    // Tight end at the bottom. The one at the top is in the groove
+    rail_part(rails[1][1] - 9, rails[1][1] - 3, rail, rail + (rail_gap - rail_tight)*sqrt(2));
+    rail_part(rails[1][1] - 3, rails[1][1], rail + (rail_gap - rail_tight)*sqrt(2), rail);
+    for (m = [-1, 1]) rail_part(click_y + 1.5*m, click_y + 5*m, rail + click, 0.6);
+    rail_part(click_y - 1.5, click_y + 1.5, rail + click, rail + click);
+}
+
+// The same with the gap, open at the bottom
+module frame_groove()
+{
+    r = rail + rail_gap*sqrt(2);
+    tight = rail + rail_tight*sqrt(2);
+    y = rails[0][0];
+    rail_part(y - 1, y + 9, tight, tight);
+    rail_part(y + 9, y + 15, tight, r);
+    rail_part(y + 15, split + 1, r, r);
+    rail_part(split - 4, split + 0.5, r, r + 0.5);
+    for (m = [-1, 1]) rail_part(click_y + 1.7*m, click_y + 5.2*m, r + click - 0.2, r - 1.2);
+    rail_part(click_y - 1.7, click_y + 1.7, r + click - 0.2, r + click - 0.2);
 }
 
 // Fits in a groove of the frame, so that its legs cannot open
@@ -281,11 +320,7 @@ module cable_tie()
 module base()
 {
     linear_extrude(base_thickness) plate_2d();
-    for (y = click_y) both_sides()
-    {
-        box([plate_x - click_bar[1], plate_x], [y - click_bar[0]/2 - 1, y + click_bar[0]/2 + 1], [0, click_height]);
-        ridge(y);
-    }
+    both_sides() base_rail();
     both_sides() chin_side();
     power_arm();
     cable_tie();
@@ -318,11 +353,9 @@ module frame()
         window(split);
         both_sides()
         {
-            for (y = click_y) ridge(y, 0.15);
+            frame_groove();
             tongue(0.2);
         }
-        // To take it off with a nail or a flat screwdriver
-        box([-12, 12], [out_top - 1, in_top + 1], [-1, 1.6]);
     }
 }
 
@@ -452,9 +485,9 @@ else if (part == "template") real() template();
 else if (part == "check") intersection()
 {
     if (check == "base_reader" || check == "base_frame" || check == "base_plug") base();
-    else if (check == "frame_reader") frame();
+    else if (check == "frame_reader") translate([0, -lift, 0]) frame();
     else turned_lid(open_angle);
-    if (check == "base_frame") frame();
+    if (check == "base_frame") translate([0, -lift, 0]) frame();
     else if (check == "lid_base") base();
     else if (check == "lid_frame") frame();
     else if (check == "lid_plug" || check == "base_plug") placed_plug();
