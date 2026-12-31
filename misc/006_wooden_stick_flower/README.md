@@ -15,6 +15,8 @@ This model can be found and edited in Thingiverse Customizer on [thing 4725740](
 
 > Another thing I find quite interesting is Voronoi diagrams, and its posibilities with 3D shapes, they look really cool. I made this Voronoi looking piece making use of Meshmixer. You can find this verion on [thing 4725749](https://www.thingiverse.com/thing:4725749). 
 
+<img src="./../media/6_wooden_stick_flower_comparison.jpg" alt="Printed model next to the original flower" width="400"/>
+
  | Original with printed pot | Openscad Assembly view |  Full printed model | Voronized version |
  :--------------------------------:|:--------------------------------:|:--------------------------------:|:--------------------------------:|
   <img src="./../media/6_wooden_stick_flower_original.jpg" width="236"/> | <img src="./../media/6_wooden_stick_flower_openscad.PNG" width="234"/> | <img src="./../media/6_wooden_stick_flower_printed.jpg" width="226"/> | See [thing 4725749](https://www.thingiverse.com/thing:4725749) |

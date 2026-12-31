@@ -2,7 +2,9 @@
 
 Wall case for an old Sony Reader PRS-T1 (6", 2011) used as a control panel. Only the screen is seen. The logo and the row of buttons are under a lid that opens downwards, and the power button is pressed from below without opening anything.
 
-**Only the template is printed so far.** It fits the reader.
+| On the wall | Closed | Lid open | Parts |
+|:----:|:----:|:----:|:----:|
+| <img src="./../media/41_ereader_wall_case_printed_wall.jpg" alt="Printed case on the wall, with the reader showing the control panel and the cable plugged" width="160"/> | <img src="./../media/41_ereader_wall_case_printed_closed.jpg" alt="Printed case closed, on a table" width="200"/> | <img src="./../media/41_ereader_wall_case_printed_open.jpg" alt="Printed case with the lid open, with the magnets still to be glued" width="200"/> | <img src="./../media/41_ereader_wall_case_printed_parts.jpg" alt="Printed base, frame and lid, next to the reader" width="200"/> |
 
 <img src="./../media/41_ereader_wall_case_scad.png" alt="Case closed, with the lid open, and seen from below" width="800"/>
 
